@@ -16,7 +16,7 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("react", p =>
-        p.WithOrigins("http://localhost:5173")
+        p.WithOrigins("https://black-tree-04a390d00.1.azurestaticapps.net")
          .AllowAnyHeader()
          .AllowAnyMethod()
     );
