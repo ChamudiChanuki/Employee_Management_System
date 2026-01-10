@@ -72,6 +72,20 @@ Frontend URL - https://black-tree-04a390d00.1.azurestaticapps.net
   
      * Frontend (Static Web Apps)
 
-  ## UI
-  <img width="1356" height="586" alt="image" src="https://github.com/user-attachments/assets/b422848e-7f4a-47e6-b8cd-7168d98330b0" />
+## Optional
+
+-Mediator Pattern (MediatR) — Benefits 
+
+* This project does not use MediatR, but it would be beneficial in a larger system because:
+
+* Reduces coupling: Controllers depend only on IMediator instead of directly calling services.
+
+* Cleaner controllers: API layer stays thin (Send(command/query)), business logic moves into handlers.
+
+* Supports CQRS naturally: Separate Commands (write) and Queries (read) which improves readability.
+
+* Cross-cutting concerns become easy: Validation, logging, authorization, caching can be added centrally
+
+## UI
+<img width="1356" height="586" alt="image" src="https://github.com/user-attachments/assets/b422848e-7f4a-47e6-b8cd-7168d98330b0" />
 
