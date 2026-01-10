@@ -20,6 +20,7 @@ This solution follows a clean **4-tier structure**:
   - Entities and core domain model (Employee)
 - **EmployeeManagement.Infrastructure**
   - Cosmos DB repository implementation + Cosmos DB initializer
+    
   
 EmployeeManagement.sln
 ├── EmployeeManagement.API
@@ -59,10 +60,12 @@ Purpose:
 - Backend Deployment (Azure App Service)
   ** Deployed from Backend branch
   ** Uses Azure App Service
+  
 Base URL (Production) - https://emp-api-h8etdybcgjfaa9ab.centralindia-01.azurewebsites.net/swagger/index.html
 
 - Frontend Deployment (Azure Static Web Apps)
    ** Deployed from Frontend branch
+  
 Frontend URL - https://black-tree-04a390d00.1.azurestaticapps.net
 
 ## CI/CD with GitHub Actions
