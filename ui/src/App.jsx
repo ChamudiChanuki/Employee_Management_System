@@ -1,14 +1,15 @@
 import { useEffect, useState } from "react";
 import EmployeeForm from "./components/EmployeeForm";
 import EmployeeTable from "./components/EmployeeTable";
+import Modal from "./components/Modal";
 import { createEmployee, getEmployees } from "./services/employeeService";
 
 export default function App() {
   const [employees, setEmployees] = useState([]);
   const [loading, setLoading] = useState(true);
   const [pageError, setPageError] = useState("");
+  const [openForm, setOpenForm] = useState(false);
 
-  // ✅ Async operation: fetch employees from API
   async function loadEmployees() {
     setPageError("");
     setLoading(true);
@@ -26,25 +27,48 @@ export default function App() {
   async function handleCreate(payload) {
     await createEmployee(payload);
     await loadEmployees();
+    setOpenForm(false);
   }
 
   useEffect(() => {
     loadEmployees();
   }, []);
 
+  useEffect(() => {
+    document.body.style.overflow = openForm ? "hidden" : "auto";
+    return () => (document.body.style.overflow = "auto");
+  }, [openForm]);
+
   return (
-    <div style={{ maxWidth: 900, margin: "30px auto", padding: 16, fontFamily: "Arial" }}>
-      <h1>Employee Management</h1>
+    <div className="page">
+      <div className="container">
+        <div className="headerRow">
+          <div>
+            <h1 className="title">Employee Management</h1>
+        
+          </div>
 
-      {pageError && (
-        <div style={{ background: "#ffe5e5", padding: 12, borderRadius: 8, marginBottom: 12 }}>
-          <b>Error:</b> {pageError}
+          <button className="primaryBtn" onClick={() => setOpenForm(true)}>
+            + Add Employee
+          </button>
         </div>
-      )}
 
-      <div style={{ display: "grid", gap: 16 }}>
-        <EmployeeForm onCreate={handleCreate} />
-        <EmployeeTable employees={employees} loading={loading} />
+        {pageError && (
+          <div className="badgeError">
+            <b>Error:</b> {pageError}
+          </div>
+        )}
+
+        
+        <div className="centerRow">
+          <div style={{ width: "100%", maxWidth: 980 }}>
+            <EmployeeTable employees={employees} loading={loading} />
+          </div>
+        </div>
+
+        <Modal title="Add Employee" open={openForm} onClose={() => setOpenForm(false)}>
+          <EmployeeForm onCreate={handleCreate} />
+        </Modal>
       </div>
     </div>
   );

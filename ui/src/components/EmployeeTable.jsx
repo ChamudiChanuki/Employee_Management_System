@@ -1,27 +1,27 @@
 export default function EmployeeTable({ employees, loading }) {
   return (
-    <div style={{ border: "1px solid #ddd", padding: 16, borderRadius: 8 }}>
-      <h2 style={{ marginTop: 0 }}>Employees</h2>
+    <div className="card">
+      <h2 style={{ marginTop: 0, marginBottom: 12, fontSize: 28, fontWeight: 900 }}>Employees</h2>
 
       {loading ? (
-        <p>Loading...</p>
+        <p style={{ color: "#9ca3af" }}>Loading...</p>
       ) : employees.length === 0 ? (
-        <p>No employees found.</p>
+        <p style={{ color: "#9ca3af" }}>No employees found.</p>
       ) : (
-        <table width="100%" cellPadding="8" style={{ borderCollapse: "collapse" }}>
+        <table className="table">
           <thead>
-            <tr style={{ background: "#f5f5f5" }}>
-              <th align="left">Full Name</th>
-              <th align="left">Email</th>
-              <th align="left">Role</th>
-              <th align="left">Department</th>
-              <th align="left">Created</th>
+            <tr>
+              <th>Full Name</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th>Department</th>
+              <th>Created</th>
             </tr>
           </thead>
 
           <tbody>
             {employees.map((e) => (
-              <tr key={e.id} style={{ borderTop: "1px solid #eee" }}>
+              <tr key={e.id}>
                 <td>{e.fullName}</td>
                 <td>{e.email}</td>
                 <td>{e.role}</td>
