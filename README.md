@@ -74,7 +74,7 @@ Frontend URL - https://black-tree-04a390d00.1.azurestaticapps.net
 
 ## Optional
 
--Mediator Pattern (MediatR) — Benefits 
+-Mediator Pattern (MediatR) - Benefits 
 
 * This project does not use MediatR, but it would be beneficial in a larger system because:
 
