@@ -68,6 +68,10 @@ Frontend URL - https://black-tree-04a390d00.1.azurestaticapps.net
   
 - Separate workflows for:
   
-     ** Backend (App Service)
+     * Backend (App Service)
   
-     ** Frontend (Static Web Apps)
+     * Frontend (Static Web Apps)
+
+  ## UI
+  <img width="1356" height="586" alt="image" src="https://github.com/user-attachments/assets/b422848e-7f4a-47e6-b8cd-7168d98330b0" />
+
