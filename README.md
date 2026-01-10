@@ -27,18 +27,23 @@ This solution follows a clean **4-tier structure**:
 
 An async operation is used in the React UI:
 
-   **Function: loadEmployees() in ui/src/App.jsx**
-   **It uses await getEmployees() to fetch employees asynchronously from the API.**
+   **Function: loadEmployees() in ui/src/App.jsx
+   
+   **It uses await getEmployees() to fetch employees asynchronously from the API.
    
 Purpose:
-   **Prevent UI blocking while data loads**
-   **Show loading + error states**
-   **Refresh list after creating a new employee**
+   **Prevent UI blocking while data loads
+   
+   **Show loading + error states
+   
+   **Refresh list after creating a new employee
 
 ## Data Layer – Cosmos DB 
 
-- Azure Cosmos DB (SQL API)
+- Azure Cosmos DB
+  
 - Partition Key: /department
+  
 - Auto-created database and container at startup
 
 ## Deployment
@@ -46,6 +51,7 @@ Purpose:
 - Backend Deployment (Azure App Service)
   
   ** Deployed from Backend branch
+  
   ** Uses Azure App Service
   
 Base URL (Production) - https://emp-api-h8etdybcgjfaa9ab.centralindia-01.azurewebsites.net/swagger/index.html
@@ -63,4 +69,5 @@ Frontend URL - https://black-tree-04a390d00.1.azurestaticapps.net
 - Separate workflows for:
   
      ** Backend (App Service)
+  
      ** Frontend (Static Web Apps)
