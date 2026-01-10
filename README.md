@@ -27,13 +27,13 @@ This solution follows a clean **4-tier structure**:
 
 An async operation is used in the React UI:
 
-   -Function: loadEmployees() in ui/src/App.jsx
-   -It uses await getEmployees() to fetch employees asynchronously from the API.
+   **Function: loadEmployees() in ui/src/App.jsx**
+   **It uses await getEmployees() to fetch employees asynchronously from the API.**
    
 Purpose:
-   -Prevent UI blocking while data loads
-   -Show loading + error states
-   -Refresh list after creating a new employee
+   **Prevent UI blocking while data loads**
+   **Show loading + error states**
+   **Refresh list after creating a new employee**
 
 ## Data Layer – Cosmos DB 
 
@@ -59,6 +59,8 @@ Frontend URL - https://black-tree-04a390d00.1.azurestaticapps.net
 ## CI/CD with GitHub Actions
 
 - Automatic build & deploy on push
+- 
 - Separate workflows for:
+  
      ** Backend (App Service)
      ** Frontend (Static Web Apps)
