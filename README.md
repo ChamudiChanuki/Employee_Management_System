@@ -20,30 +20,16 @@ This solution follows a clean **4-tier structure**:
   - Entities and core domain model (Employee)
 - **EmployeeManagement.Infrastructure**
   - Cosmos DB repository implementation + Cosmos DB initializer
-    
-  
-EmployeeManagement.sln
-├── EmployeeManagement.API
-│   └── Controllers, Program.cs, CORS, Swagger
-│
-├── EmployeeManagement.Application
-│   └── DTOs, Interfaces, Services (Business logic)
-│
-├── EmployeeManagement.Domain
-│   └── Entities (Core domain models)
-│
-├── EmployeeManagement.Infrastructure
-│   └── Cosmos DB configuration & repositories
-│
-└── ui/
-    └── (React frontend)
 
 
 ## Async Operation
 
+
 An async operation is used in the React UI:
+
    -Function: loadEmployees() in ui/src/App.jsx
    -It uses await getEmployees() to fetch employees asynchronously from the API.
+   
 Purpose:
    -Prevent UI blocking while data loads
    -Show loading + error states
@@ -58,12 +44,14 @@ Purpose:
 ## Deployment
 
 - Backend Deployment (Azure App Service)
+  
   ** Deployed from Backend branch
   ** Uses Azure App Service
   
 Base URL (Production) - https://emp-api-h8etdybcgjfaa9ab.centralindia-01.azurewebsites.net/swagger/index.html
 
 - Frontend Deployment (Azure Static Web Apps)
+  
    ** Deployed from Frontend branch
   
 Frontend URL - https://black-tree-04a390d00.1.azurestaticapps.net
